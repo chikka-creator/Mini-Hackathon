@@ -7,7 +7,10 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
 
 export function createDatabase(dbPath) {
-  const targetPath = dbPath ?? path.join(__dirname, 'data', 'hackathon.db');
+  const defaultPath = process.env.VERCEL
+    ? path.join('/tmp', 'hackathon.db')
+    : path.join(__dirname, 'data', 'hackathon.db');
+  const targetPath = dbPath ?? process.env.DB_PATH ?? defaultPath;
   if (targetPath !== ':memory:') {
     const dir = path.dirname(targetPath);
     fs.mkdirSync(dir, { recursive: true });

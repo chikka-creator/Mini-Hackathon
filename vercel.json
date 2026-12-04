@@ -1,0 +1,19 @@
+{
+  "version": 2,
+  "buildCommand": "npm --prefix client install && npm --prefix client run build",
+  "outputDirectory": "client/dist",
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "server/**"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/health", "destination": "/api/index" },
+    { "source": "/api/auth", "destination": "/api/index" },
+    { "source": "/api/challenges", "destination": "/api/index" },
+    { "source": "/api/leaderboard", "destination": "/api/index" },
+    { "source": "/sandbox.html", "destination": "/api/index" },
+    { "source": "/sandbox-runtime.js", "destination": "/api/index" },
+    { "source": "/(.*)", "destination": "/index.html" }
+  ]
+}
