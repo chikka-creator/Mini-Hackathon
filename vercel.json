@@ -9,10 +9,7 @@
     }
   },
   "rewrites": [
-    { "source": "/api/health", "destination": "/api/index" },
-    { "source": "/api/auth", "destination": "/api/index" },
-    { "source": "/api/challenges", "destination": "/api/index" },
-    { "source": "/api/leaderboard", "destination": "/api/index" },
+    { "source": "/api/(.*)", "destination": "/api/index" },
     { "source": "/sandbox.html", "destination": "/api/index" },
     { "source": "/sandbox-runtime.js", "destination": "/api/index" },
     { "source": "/(.*)", "destination": "/index.html" }
